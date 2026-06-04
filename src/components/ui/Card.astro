@@ -1,0 +1,12 @@
+---
+interface Props {
+  className?: string;
+  padding?: boolean;
+}
+
+const { className = '', padding = true } = Astro.props;
+---
+
+<div class={`bg-white rounded-card shadow-[0_8px_32px_rgba(44,31,26,0.08)] ${padding ? 'p-6' : ''} ${className}`}>
+  <slot />
+</div>

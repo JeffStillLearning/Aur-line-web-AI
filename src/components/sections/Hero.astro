@@ -1,0 +1,72 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-espresso">
+  <!-- Background Image with Overlay -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src="/images/hero-bg.jpg"
+      alt=""
+      class="w-full h-full object-cover"
+      fetchpriority="high"
+    />
+    <!-- Dark Gradient Overlay for Readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-espresso/70 via-espresso/50 to-espresso/70 backdrop-blur-[1px]"></div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="container mx-auto px-4 z-10 text-center">
+    <div class="mb-8 flex justify-center items-center gap-4 animate-fade-in-up">
+      <div class="h-px w-12 bg-gold"></div>
+      <span class="text-gold text-2xl">✦</span>
+      <div class="h-px w-12 bg-gold"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-display italic text-5xl sm:text-8xl text-ivory mb-8 leading-tight animate-fade-in-up delay-100">
+        Kulit Sehat,<br />Kamu yang Bersinar.
+      </h1>
+      <p class="text-ivory/80 text-lg sm:text-2xl mb-12 font-light max-w-xl mx-auto leading-relaxed animate-fade-in-up delay-200">
+        Perawatan kulit terpercaya dengan teknologi terkini & sentuhan profesional.
+      </p>
+
+      
+
+      <div class="mt-12 flex items-center justify-center gap-4 text-ivory/60 text-sm animate-fade-in-up delay-400">
+        <span class="text-gold text-xl">✦</span>
+        <span class="tracking-widest uppercase">500+ Klien Puas</span>
+        <span class="text-gold">⭐⭐⭐⭐⭐</span>
+        <span class="font-medium text-ivory">4.9/5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce z-10">
+    <div class="w-px h-12 bg-gradient-to-b from-gold to-transparent"></div>
+  </div>
+</section>
+
+<style>
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 1s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  }
+
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+</style>

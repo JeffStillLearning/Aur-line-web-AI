@@ -1,0 +1,121 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section id="kontak" class="py-16 sm:py-24 bg-dark">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto flex flex-col lg:flex-row gap-16 items-center">
+      <div class="w-full lg:w-1/2 text-center lg:text-left">
+        <div class="text-gold text-2xl mb-4">✦</div>
+        <h2 class="text-4xl sm:text-6xl text-ivory font-display italic mb-6 leading-tight">
+          Siap Merawat<br />Kulitmu?
+        </h2>
+        <p class="text-gold text-xl font-light mb-8">
+          Konsultasi pertama gratis. Tanpa komitmen.
+        </p>
+        <ul class="space-y-4 text-ivory/80 font-light mb-8 inline-block text-left">
+          <li class="flex items-center gap-3">
+            <span class="text-gold">✔</span> Analisis kulit mendalam oleh dokter
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-gold">✔</span> Rekomendasi treatment personal
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-gold">✔</span> Tanpa biaya pendaftaran
+          </li>
+        </ul>
+      </div>
+
+      <div class="w-full lg:w-1/2">
+        <form id="consultation-form" class="space-y-6 bg-espresso/30 p-8 sm:p-10 rounded-card border border-gold/20">
+          <div>
+            <label for="nama" class="block text-ivory text-sm uppercase tracking-widest mb-2">Nama Lengkap</label>
+            <input 
+              type="text" 
+              id="nama" 
+              name="nama" 
+              required 
+              minlength="2"
+              placeholder="Masukkan nama Anda"
+              class="w-full bg-white/5 border border-gold/40 rounded-lg px-4 py-3 text-ivory focus:outline-none focus:border-gold transition-colors placeholder:text-ivory/20"
+            />
+          </div>
+
+          <div>
+            <label for="whatsapp" class="block text-ivory text-sm uppercase tracking-widest mb-2">Nomor WhatsApp</label>
+            <input 
+              type="tel" 
+              id="whatsapp" 
+              name="whatsapp" 
+              required 
+              placeholder="Contoh: 081234567890"
+              class="w-full bg-white/5 border border-gold/40 rounded-lg px-4 py-3 text-ivory focus:outline-none focus:border-gold transition-colors placeholder:text-ivory/20"
+            />
+          </div>
+
+          <div>
+            <label for="concern" class="block text-ivory text-sm uppercase tracking-widest mb-2">Concern Kulit</label>
+            <select 
+              id="concern" 
+              name="concern" 
+              required 
+              class="w-full bg-white/5 border border-gold/40 rounded-lg px-4 py-3 text-ivory focus:outline-none focus:border-gold transition-colors appearance-none"
+            >
+              <option value="" disabled selected class="bg-dark text-ivory">Pilih concern utama kulit Anda...</option>
+              <option value="Kulit Kusam / Tidak Merata" class="bg-dark text-ivory">Kulit Kusam / Tidak Merata</option>
+              <option value="Jerawat Aktif / Bekas Jerawat" class="bg-dark text-ivory">Jerawat Aktif / Bekas Jerawat</option>
+              <option value="Kerutan / Tanda Penuaan" class="bg-dark text-ivory">Kerutan / Tanda Penuaan</option>
+              <option value="Pori-Pori Besar" class="bg-dark text-ivory">Pori-Pori Besar</option>
+              <option value="Kulit Kering / Dehidrasi" class="bg-dark text-ivory">Kulit Kering / Dehidrasi</option>
+              <option value="Pembentukan Tubuh" class="bg-dark text-ivory">Pembentukan Tubuh</option>
+              <option value="Lainnya" class="bg-dark text-ivory">Lainnya</option>
+            </select>
+          </div>
+
+          <Button type="submit" className="w-full py-5 text-base">
+            KONSULTASI GRATIS <span class="ml-2">→</span>
+          </Button>
+
+          <p class="text-center text-ivory/40 text-[10px] uppercase tracking-widest flex items-center justify-center gap-2">
+            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"></path>
+            </svg>
+            Data kamu aman bersama kami. No spam.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initForm() {
+    const form = document.getElementById('consultation-form') as HTMLFormElement;
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(form);
+      const data = {
+        nama: formData.get('nama'),
+        whatsapp: formData.get('whatsapp'),
+        concern: formData.get('concern')
+      };
+
+      const phone = "6281234567890";
+      const message = encodeURIComponent(
+        `Halo Auréline Clinic! 👋\n\n` +
+        `Saya ${data.nama} ingin konsultasi gratis.\n` +
+        `Concern kulit saya: ${data.concern}\n\n` +
+        `Mohon bantu jadwalkan konsultasinya ya 🙏`
+      );
+
+      const whatsappURL = `https://wa.me/${phone}?text=${message}`;
+      window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  initForm();
+  document.addEventListener('astro:page-load', initForm);
+</script>

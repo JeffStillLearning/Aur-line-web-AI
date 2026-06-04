@@ -1,0 +1,76 @@
+---
+interface Props {
+  beforeImage: string;
+  afterImage: string;
+  beforeAlt: string;
+  afterAlt: string;
+}
+
+const { beforeImage, afterImage, beforeAlt, afterAlt } = Astro.props;
+---
+
+<div class="relative w-full aspect-[4/3] rounded-card overflow-hidden before-after-slider select-none">
+  <!-- After Image (Background) -->
+  <div class="absolute inset-0">
+    <img src={afterImage} alt={afterAlt} class="w-full h-full object-cover" loading="lazy" width="800" height="600" />
+    <div class="absolute bottom-4 right-4 bg-espresso/60 text-ivory px-3 py-1 text-xs rounded-full uppercase tracking-wider">Sesudah</div>
+  </div>
+
+  <!-- Before Image (Foreground) -->
+  <div class="absolute inset-0 before-layer w-1/2 overflow-hidden border-r-2 border-gold">
+    <img src={beforeImage} alt={beforeAlt} class="w-full h-full object-cover max-w-none" loading="lazy" width="800" height="600" />
+    <div class="absolute bottom-4 left-4 bg-espresso/60 text-ivory px-3 py-1 text-xs rounded-full uppercase tracking-wider">Sebelum</div>
+  </div>
+
+  <!-- Slider Handle -->
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize slider-input"
+    aria-label="Geser untuk membandingkan foto sebelum dan sesudah"
+  />
+  
+  <div class="absolute inset-y-0 left-1/2 -ml-px w-0.5 bg-gold pointer-events-none handle-line">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-gold rounded-full shadow-lg flex items-center justify-center">
+      <svg class="w-6 h-6 text-espresso" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l-5 5m0 0l5 5m-5-5h18m-5-5l5 5m0 0l-5 5"></path>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+  .slider-input::-webkit-slider-runnable-track { height: 100%; }
+  .slider-input::-moz-range-track { height: 100%; }
+</style>
+
+<script>
+  function initSlider() {
+    const sliders = document.querySelectorAll('.before-after-slider');
+    sliders.forEach(slider => {
+      const input = slider.querySelector('.slider-input') as HTMLInputElement;
+      const beforeLayer = slider.querySelector('.before-layer') as HTMLElement;
+      const handleLine = slider.querySelector('.handle-line') as HTMLElement;
+      const beforeImg = beforeLayer.querySelector('img') as HTMLElement;
+
+      const updateSlider = () => {
+        const value = input.value;
+        beforeLayer.style.width = `${value}%`;
+        handleLine.style.left = `${value}%`;
+        // Keep image full width even when container is clipped
+        beforeImg.style.width = `${slider.clientWidth}px`;
+      };
+
+      input.addEventListener('input', updateSlider);
+      
+      // Update on resize
+      window.addEventListener('resize', updateSlider);
+      updateSlider();
+    });
+  }
+
+  initSlider();
+  document.addEventListener('astro:page-load', initSlider);
+</script>

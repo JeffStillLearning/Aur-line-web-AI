@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #C9A87C;
+    --color-secondary: #EFE8DE;
+    --color-accent: #8B6F5E;
+    --color-dark: #2C1F1A;
+    --color-neutral: #F9F5F1;
+    --color-muted: #9C8A7E;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Offset for sticky header */
+    @apply bg-neutral text-dark font-body antialiased overflow-x-hidden;
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden;
+    /* Prevent flicker during JS transitions */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: 
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), 
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-delay-100 { transition-delay: 100ms; }
+.reveal-delay-200 { transition-delay: 200ms; }
+.reveal-delay-300 { transition-delay: 300ms; }
+.reveal-delay-400 { transition-delay: 400ms; }
+.reveal-delay-500 { transition-delay: 500ms; }
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-espresso px-8 py-4 rounded-button font-semibold uppercase tracking-widest text-sm transition-all duration-300 shadow-[0_4px_20px_rgba(201,168,124,0.35)] hover:bg-primary-hover hover:scale-[1.02] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-2;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-primary border-[1.5px] border-primary px-7 py-3.5 rounded-button font-semibold uppercase tracking-widest text-sm transition-all duration-300 hover:bg-primary hover:text-espresso focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-2;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

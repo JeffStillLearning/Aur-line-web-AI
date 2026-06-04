@@ -1,0 +1,35 @@
+---
+import TestimonialCarousel from '../ui/TestimonialCarousel.astro';
+import { testimonials } from '../../data/testimonials';
+---
+
+<section id="testimoni" class="py-16 sm:py-24 bg-neutral overflow-hidden">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
+      <h2 class="text-3xl sm:text-5xl text-espresso mb-4">Apa kata mereka?</h2>
+      <p class="text-taupe text-lg max-w-lg mx-auto font-light">
+        Lebih dari 500 klien telah mempercayakan kesehatan kulit mereka kepada kami.
+      </p>
+    </div>
+
+    <TestimonialCarousel testimonials={testimonials} />
+
+    <!-- Stats Bar -->
+    <div class="mt-12 sm:mt-20 max-w-2xl mx-auto bg-espresso rounded-card p-8 sm:p-12 text-center flex flex-col sm:flex-row justify-around items-center gap-8 shadow-xl">
+      <div>
+        <div class="text-gold text-4xl sm:text-5xl font-display italic mb-2">500+</div>
+        <div class="text-ivory uppercase tracking-widest text-xs sm:text-sm">Klien Puas</div>
+      </div>
+      <div class="w-px h-12 bg-gold/20 hidden sm:block"></div>
+      <div>
+        <div class="text-gold text-4xl sm:text-5xl font-display italic mb-2">4.9/5</div>
+        <div class="text-ivory uppercase tracking-widest text-xs sm:text-sm">Rating Google</div>
+      </div>
+      <div class="w-px h-12 bg-gold/20 hidden sm:block"></div>
+      <div>
+        <div class="text-gold text-4xl sm:text-5xl font-display italic mb-2">100%</div>
+        <div class="text-ivory uppercase tracking-widest text-xs sm:text-sm">Hasil Nyata</div>
+      </div>
+    </div>
+  </div>
+</section>

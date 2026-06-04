@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Benefits from '../components/sections/Benefits.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Services from '../components/sections/Services.astro';
+import HowItWorks from '../components/sections/HowItWorks.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CTAForm from '../components/sections/CTAForm.astro';
+import Footer from '../components/sections/Footer.astro';
+import WhatsAppFloat from '../components/ui/WhatsAppFloat.astro';
+---
+
+<BaseLayout>
+  <div class="reveal">
+    <Hero />
+  </div>
+  <div class="reveal">
+    <Benefits />
+  </div>
+  <div class="reveal">
+    <Testimonials />
+  </div>
+  <div class="reveal">
+    <Services />
+  </div>
+  <div class="reveal">
+    <HowItWorks />
+  </div>
+  <div class="reveal">
+    <Gallery />
+  </div>
+  <div class="reveal">
+    <FAQ />
+  </div>
+  <div class="reveal">
+    <CTAForm />
+  </div>
+  
+  <Footer slot="footer" />
+  <WhatsAppFloat />
+</BaseLayout>

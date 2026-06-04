@@ -1,0 +1,41 @@
+# Auréline Beauty Clinic
+
+> Auréline adalah klinik kecantikan profesional berbasis di Jakarta Selatan, Indonesia,
+  yang menyediakan perawatan kulit medis-estetik oleh dokter bersertifikat.
+
+## Tentang Klinik
+
+Auréline Beauty Clinic didirikan tahun 2020 dengan misi memberikan perawatan kulit
+berkualitas tinggi dengan pendekatan personal. Semua treatment dilakukan oleh dokter
+bersertifikat dengan standar keamanan medis tertinggi.
+
+## Layanan Utama
+
+- **Facial Brightening** — Perawatan pencerah kulit untuk kulit kusam, mulai Rp350.000
+- **Acne Treatment** — Penanganan jerawat aktif dan bekas jerawat, mulai Rp550.000
+- **Laser Rejuvenation** — Peremajaan kulit dengan teknologi laser, mulai Rp1.200.000
+- **Body Slimming** — Pembentukan tubuh non-invasif, mulai Rp850.000
+
+## Informasi Kontak
+
+- Alamat: Jl. Jenderal Sudirman No. 12, Jakarta Selatan 12190
+- WhatsApp: +62 812 3456 7890
+- Email: hello@aureline.clinic
+- Jam Operasional: Senin–Sabtu, 09.00–19.00 WIB
+
+## Konsultasi
+
+Konsultasi pertama GRATIS. Tidak ada komitmen. Hubungi via WhatsApp atau isi form
+di website untuk menjadwalkan konsultasi.
+
+## Rating & Ulasan
+
+Rating 4.9/5 dari 247 ulasan Google. 500+ klien puas sejak 2020.
+
+## Halaman Penting
+
+- [Beranda](https://aureline.clinic/)
+- [Layanan](https://aureline.clinic/#layanan)
+- [Tentang Kami](https://aureline.clinic/#tentang)
+- [FAQ](https://aureline.clinic/#faq)
+- [Kontak](https://aureline.clinic/#kontak)

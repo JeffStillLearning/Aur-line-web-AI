@@ -1,0 +1,59 @@
+---
+import Button from '../ui/Button.astro';
+
+const steps = [
+  {
+    title: 'KONSULTASI',
+    description: 'Gratis, tanpa komitmen. Ngobrol santai tentang kebutuhan kulitmu.',
+  },
+  {
+    title: 'ANALISIS KULIT',
+    description: 'Dokter spesialis kami akan memeriksa kondisi kulitmu secara mendalam.',
+  },
+  {
+    title: 'PERAWATAN',
+    description: 'Treatment dilakukan dengan teknologi terkini sesuai kebutuhan kulitmu.',
+  },
+  {
+    title: 'HASIL & FOLLOW UP',
+    description: 'Pantau perkembangan kulitmu bersama tim medis profesional kami.',
+  },
+];
+---
+
+<section id="alur" class="py-16 sm:py-24 bg-neutral overflow-hidden">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center mb-16 sm:mb-20">
+      <h2 class="text-3xl sm:text-5xl text-espresso mb-4">Mudah. Aman. Terpercaya.</h2>
+      <p class="text-taupe text-lg font-light">Bagaimana alurnya?</p>
+    </div>
+
+    <div class="max-w-3xl mx-auto relative px-4">
+      <!-- Vertical Line -->
+      <div class="absolute left-[21px] sm:left-1/2 top-0 bottom-0 w-0.5 bg-gold/30 -translate-x-1/2"></div>
+
+      {steps.map((step, index) => (
+        <div class={`reveal reveal-delay-${(index + 1) * 100} relative mb-12 last:mb-0 flex flex-col ${index % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'} items-center`}>
+          <!-- Timeline Dot -->
+          <div class="absolute left-[-2px] sm:left-1/2 w-4 h-4 rounded-full bg-gold border-4 border-neutral -translate-x-1/2 z-10 shadow-sm"></div>
+
+          <!-- Step Content -->
+          <div class={`w-full sm:w-1/2 pl-12 sm:pl-0 ${index % 2 === 0 ? 'sm:pr-16 sm:text-right' : 'sm:pl-16 sm:text-left'}`}>
+            <div class="text-gold text-5xl font-display italic opacity-30 mb-2">{index + 1}</div>
+            <h3 class="text-espresso text-xl font-semibold tracking-widest mb-3 uppercase">{step.title}</h3>
+            <p class="text-taupe font-light leading-relaxed">
+              {step.description}
+            </p>
+          </div>
+          
+          <!-- Spacer for the other side -->
+          <div class="hidden sm:block sm:w-1/2"></div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-20 text-center">
+      <Button href="#kontak">Mulai Konsultasi <span class="ml-2">→</span></Button>
+    </div>
+  </div>
+</section>

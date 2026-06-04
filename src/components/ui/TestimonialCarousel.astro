@@ -1,0 +1,82 @@
+---
+import { testimonials } from '../../data/testimonials';
+import Card from './Card.astro';
+
+interface Props {
+  testimonials: typeof testimonials;
+}
+
+const { testimonials: items } = Astro.props;
+---
+
+<div class="testimonial-container relative">
+  <!-- Desktop: Static Grid | Mobile: Horizontal Scroll -->
+  <div id="testimonial-track" class="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-x-visible scrollbar-hide gap-6 pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 snap-x snap-mandatory md:snap-none">
+    {items.map((item, index) => (
+      <div class="flex-none w-[85%] md:w-auto snap-center" role="group" aria-label={`Testimoni ${index + 1}`}>
+        <Card className="h-full flex flex-col hover:shadow-xl transition-shadow duration-300">
+          <div class="flex mb-4">
+            {[...Array(item.rating)].map(() => (
+              <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+            ))}
+          </div>
+          <p class="text-espresso italic text-lg mb-8 flex-grow leading-relaxed">"{item.text}"</p>
+          <div class="flex items-center">
+            <img src={item.image} alt="" class="w-12 h-12 rounded-full border-2 border-gold mr-4 object-cover" loading="lazy" width="48" height="48" />
+            <div>
+              <p class="font-semibold text-espresso">{item.name}, {item.age} th</p>
+              <p class="text-muted text-sm">{item.location}</p>
+            </div>
+          </div>
+        </Card>
+      </div>
+    ))}
+  </div>
+
+  <!-- Mobile Only Indicators -->
+  <div class="flex md:hidden justify-center gap-2 mt-2" id="testimonial-indicators">
+    {items.map((_, i) => (
+      <div 
+        class={`w-2 h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-primary w-6' : 'bg-primary/30'}`}
+        data-index={i}
+      ></div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+<script>
+  function initTestimonialSync() {
+    const track = document.getElementById('testimonial-track');
+    const indicators = document.querySelectorAll('#testimonial-indicators div');
+    
+    if (!track || indicators.length === 0) return;
+
+    const updateSync = () => {
+      const scrollPos = track.scrollLeft;
+      const slideWidth = track.querySelector('div')?.clientWidth || 0;
+      const index = Math.round(scrollPos / (slideWidth + 24));
+      
+      indicators.forEach((dot, i) => {
+        if (i === index) {
+          dot.classList.add('bg-primary', 'w-6');
+          dot.classList.remove('bg-primary/30');
+        } else {
+          dot.classList.remove('bg-primary', 'w-6');
+          dot.classList.add('bg-primary/30');
+        }
+      });
+    };
+
+    track.addEventListener('scroll', updateSync);
+  }
+
+  initTestimonialSync();
+  document.addEventListener('astro:page-load', initTestimonialSync);
+</script>

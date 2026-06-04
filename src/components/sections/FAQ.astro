@@ -1,0 +1,25 @@
+---
+import { faqs } from '../../data/faq';
+import FAQAccordion from '../ui/FAQAccordion.astro';
+import Button from '../ui/Button.astro';
+import { siteConfig } from '../../data/site';
+---
+
+<section id="faq" class="py-16 sm:py-24 bg-ivory">
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12 sm:mb-16">
+        <h2 class="text-3xl sm:text-5xl text-espresso mb-4">Pertanyaan yang Sering Ditanyakan</h2>
+        <div class="w-24 h-px bg-gold mx-auto opacity-50"></div>
+      </div>
+
+      <div class="bg-white rounded-card shadow-sm px-6 sm:px-10 border border-primary/10">
+        {faqs.map((faq, index) => (
+          <FAQAccordion faq={faq} index={index} />
+        ))}
+      </div>
+
+      
+    </div>
+  </div>
+</section>

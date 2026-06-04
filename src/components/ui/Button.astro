@@ -1,0 +1,24 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'ghost';
+  className?: string;
+  type?: 'button' | 'submit';
+  [key: string]: any;
+}
+
+const { href, variant = 'primary', className = '', type = 'button', ...rest } = Astro.props;
+
+const baseStyles = variant === 'primary' ? 'btn-primary' : 'btn-ghost';
+const combinedClasses = `${baseStyles} ${className} inline-flex items-center justify-center cursor-pointer`;
+---
+
+{href ? (
+  <a href={href} class={combinedClasses} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={combinedClasses} {...rest}>
+    <slot />
+  </button>
+)}

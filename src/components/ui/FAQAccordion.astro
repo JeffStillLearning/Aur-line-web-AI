@@ -1,0 +1,75 @@
+---
+interface Props {
+  faq: {
+    question: string;
+    answer: string;
+  };
+  index: number;
+}
+
+const { faq, index } = Astro.props;
+---
+
+<div class="border-b border-primary/30 last:border-0">
+  <button
+    type="button"
+    class="faq-button w-full flex items-center justify-between py-6 text-left group focus:outline-none"
+    aria-expanded="false"
+    aria-controls={`faq-content-${index}`}
+    id={`faq-button-${index}`}
+  >
+    <span class="text-espresso font-medium text-lg pr-4">{faq.question}</span>
+    <svg
+      class="w-6 h-6 text-gold transform transition-transform duration-300 group-aria-expanded:rotate-180"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+    </svg>
+  </button>
+  <div
+    id={`faq-content-${index}`}
+    role="region"
+    aria-labelledby={`faq-button-${index}`}
+    class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+  >
+    <div class="pb-6 text-taupe leading-relaxed">
+      {faq.answer}
+    </div>
+  </div>
+</div>
+
+<script>
+  function initFAQ() {
+    const buttons = document.querySelectorAll('.faq-button');
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        const contentId = button.getAttribute('aria-controls');
+        const content = document.getElementById(contentId!);
+        
+        // Close others
+        buttons.forEach(otherButton => {
+          if (otherButton !== button) {
+            otherButton.setAttribute('aria-expanded', 'false');
+            const otherContentId = otherButton.getAttribute('aria-controls');
+            const otherContent = document.getElementById(otherContentId!);
+            if (otherContent) otherContent.style.maxHeight = '0';
+          }
+        });
+
+        // Toggle current
+        button.setAttribute('aria-expanded', String(!expanded));
+        if (content) {
+          content.style.maxHeight = !expanded ? `${content.scrollHeight}px` : '0';
+        }
+      });
+    });
+  }
+
+  // Initialize on load and after swaps if using view transitions
+  initFAQ();
+  document.addEventListener('astro:page-load', initFAQ);
+</script>

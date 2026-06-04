@@ -1,0 +1,41 @@
+---
+import BeforeAfterSlider from '../ui/BeforeAfterSlider.astro';
+import Button from '../ui/Button.astro';
+
+const beforeAfterData = [
+  {
+    before: '/images/before.png',
+    after: '/images/after.png',
+    
+    beforeAlt: 'Wajah klien sebelum facial brightening',
+    afterAlt: 'Wajah klien sesudah facial brightening',
+  },
+];
+---
+
+<section id="galeri" class="py-16 sm:py-24 bg-dark overflow-hidden">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center mb-12 sm:mb-20">
+      <h2 class="text-3xl sm:text-5xl text-ivory mb-4">Transformasi Nyata</h2>
+      <p class="text-gold text-lg font-light tracking-widest">Hasil nyata dari klien kami</p>
+    </div>
+
+    <div class="max-w-3xl mx-auto mb-16">
+      {beforeAfterData.map((data) => (
+        <div class="space-y-6">
+          <BeforeAfterSlider 
+            beforeImage={data.before} 
+            afterImage={data.after} 
+            beforeAlt={data.beforeAlt} 
+            afterAlt={data.afterAlt} 
+          />
+          <div class="text-center">
+            <p class="text-gold uppercase tracking-widest text-sm mb-2">↕ drag untuk bandingkan</p>
+            <h3 class="text-ivory text-2xl font-display italic">{data.title}</h3>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    
+</section>
